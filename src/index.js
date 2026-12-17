@@ -5,44 +5,61 @@ import fromThree from './fromThree';
 
 const ForceGraphComp = fromThree(ThreeForceGraph, {
   initPropNames: [],
-  methodNames: ['emitParticle', 'getGraphBbox', 'd3ReheatSimulation', 'd3Force', 'resetCountdown', 'tickFrame', 'refresh']
+  methodNames: ['emitParticle', 'getGraphBbox', 'd3ReheatSimulation', 'd3Force', 'resetCountdown', 'tickFrame', 'refresh', 'getIntersectionData']
 });
 
-const getGraphEventObj = ({ intersections }) => {
+const getGraphEventIntersection = ({ intersections }) => {
   const lookupGlobeObj = o => // recurse up object chain until finding the graph object
     !o ? null : o.hasOwnProperty('__graphObjType') ? o : lookupGlobeObj(o.parent);
 
-  return lookupGlobeObj(intersections.find(d => lookupGlobeObj(d.object))?.object);
+  return intersections
+    .map(d => [d, lookupGlobeObj(d.object)])
+    .sort(([_a, aObj], [_b, bObj]) => {
+      // Prioritize graph objects
+      if (!aObj) return 1;
+      if (!bObj) return -1;
+
+      // Prioritize nodes over links
+      const isNode = o => o.__graphObjType === 'node';
+      return isNode(bObj) - isNode(aObj);
+    })[0][0];
 };
 
-const getObjData = obj => obj?.__data;
-
 const ForceGraph = forwardRef(({ onNodeHover, onLinkHover, onNodeClick, onLinkClick, ...ptProps }, ref) => {
-  const curHoverObjRef = useRef(null);
+  const curHoverD = useRef(null);
+  const curHoverObjType = useRef(null);
 
-  const onHoverInt = useCallback((e) => {
+  const onHoverInt = useCallback(e => {
     if (!onNodeHover && !onLinkHover) return;
 
-    const hoverObj = getGraphEventObj(e);
-    if (hoverObj !== curHoverObjRef.current) {
-      const prevObj = curHoverObjRef.current;
-      curHoverObjRef.current = hoverObj;
+    const intersection = getGraphEventIntersection(e);
+    const hoverD = intersection && ref.current.getIntersectionData(intersection);
 
-      if (prevObj && (!hoverObj || hoverObj.__graphObjType !== prevObj.__graphObjType)) {
-        // Trigger null hovers when leaving a type
-        ({ node: onNodeHover, link: onLinkHover }[prevObj?.__graphObjType] || (() => {}))(null, getObjData(prevObj));
-      }
+    if (hoverD === curHoverD.current) return;
 
-      ({ node: onNodeHover, link: onLinkHover }[hoverObj?.__graphObjType] || (() => {}))
-        (getObjData(hoverObj), hoverObj?.__graphObjType === prevObj?.__graphObjType ? getObjData(prevObj) : null);
+    const prevD = curHoverD.current;
+    curHoverD.current = hoverD;
+    const hoverObjType = intersection?.object?.__graphObjType;
+    const prevObjType = curHoverObjType.current;
+    curHoverObjType.current = hoverObjType;
+
+    if (prevD && (!hoverD || hoverObjType !== prevObjType)) {
+      // Trigger null hovers when leaving a type
+      ({ node: onNodeHover, link: onLinkHover }[prevObjType] || (() => {}))(null, prevD);
     }
+
+    ({ node: onNodeHover, link: onLinkHover }[hoverObjType] || (() => {}))
+      (hoverD, hoverObjType === prevObjType ? prevD : null);
   },[onNodeHover, onLinkHover]);
 
-  const onClickInt = useCallback((e) => {
-    const obj = getGraphEventObj(e);
-    const clickFn = { node: onNodeClick, link: onLinkClick }[obj?.__graphObjType];
-    if(obj && clickFn) {
-      clickFn(getObjData(obj), e);
+  const onClickInt = useCallback(e => {
+    const intersection = getGraphEventIntersection(e);
+    const d = intersection && ref.current.getIntersectionData(intersection);
+    const objType = intersection?.object?.__graphObjType;
+
+    const clickFn = { node: onNodeClick, link: onLinkClick }[objType];
+    if(d && clickFn) {
+      clickFn(d, e);
       e.stopPropagation();
     }
   }, [onNodeClick, onLinkClick]);

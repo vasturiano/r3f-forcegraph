@@ -150,6 +150,8 @@ useFrame(() => fgRef.current.tickFrame());
 | Prop | Type | Default | Description |
 | --- | :--: | :--: | --- |
 | <b>onFinishUpdate</b> | <i>func</i> | *-* | Callback function for notification that the component has finished updating, done iterating through the warmup phase (if needed) and the simulation engine has been resumed. |
+| <b>optimizeNodeRendering</b> | <i>bool</i>, <i>string</i> or <i>func</i> | `false` | Node accessor function, attribute or boolean to opt default nodes into `InstancedMesh` bundling to improve rendering performance. |
+| <b>optimizeLinkRendering</b> | <i>bool</i>, <i>string</i> or <i>func</i> | `false` | Link accessor function, attribute or boolean to opt default links and directional arrows/particles into shared draw calls to improve rendering performance. |
 
 | Method | Arguments | Description |
 | --- | :--: | --- |

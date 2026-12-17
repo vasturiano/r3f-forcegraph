@@ -49,27 +49,28 @@
   ],
   "dependencies": {
     "jerrypick": "1",
-    "three-forcegraph": "1"
+    "three-forcegraph": "^1.44"
   },
   "peerDependencies": {
     "react": "*",
     "three": ">=0.154"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.0",
-    "@babel/preset-env": "^7.28.0",
-    "@babel/preset-react": "^7.27.1",
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-commonjs": "^28.0.6",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@rollup/plugin-replace": "^6.0.2",
-    "@rollup/plugin-terser": "^0.4.4",
-    "@types/react": "^19.1.8",
-    "rimraf": "^6.0.1",
-    "rollup": "^4.44.1",
-    "rollup-plugin-dts": "^6.2.1",
-    "three": "^0.178.0",
-    "typescript": "^5.8.3"
+    "@babel/core": "^8.1.8",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-replace": "^6.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@types/react": "^19.3.4",
+    "@typescript/typescript6": "^6.0.2",
+    "rimraf": "^6.1.5",
+    "rollup": "^5.0.1",
+    "rollup-plugin-dts": "^6.5.1",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=12"

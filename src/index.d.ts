@@ -120,6 +120,8 @@ export interface GraphProps<
 
   // Render control
   onFinishUpdate?: () => void;
+  optimizeNodeRendering?: NodeAccessor<NodeType, boolean>;
+  optimizeLinkRendering?: LinkAccessor<NodeType, LinkType, boolean>;
 }
 
 export interface GraphMethods<
