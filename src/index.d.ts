@@ -92,7 +92,7 @@ export interface GraphProps<
   linkDirectionalParticleWidth?: LinkAccessor<NodeType, LinkType, number>;
   linkDirectionalParticleColor?: LinkAccessor<NodeType, LinkType, string>;
   linkDirectionalParticleResolution?: number;
-  linkDircetionalParticleThreeObject?: LinkAccessor<NodeType, LinkType, Object3D>;
+  linkDirectionalParticleThreeObject?: LinkAccessor<NodeType, LinkType, Object3D>;
 
   // Force engine configuration
   forceEngine?: ForceEngine;
