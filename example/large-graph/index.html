@@ -34,23 +34,44 @@
       const [gData, setGData] = useState();
 
       useEffect(() => {
-        fetch('../datasets/blocks.json').then(res => res.json())
-          .then(setGData);
+        fetch('../datasets/mplate.mtx').then(res => res.text()).then(mtxData => {
+          let nodeSet = new Set();
+
+          const pairs = mtxData.split('\n')
+            .slice(14, -1)
+            .map(d => d.split(' '));
+
+          pairs.forEach(d => {
+            nodeSet.add(d[0]);
+            nodeSet.add(d[1]);
+          });
+
+          const nodes = Array.from(nodeSet).map(d => ({ id: d }));
+          const links = pairs.filter(d => d[0] !== d[1])
+            .map(d => ({ source: d[0], target: d[1] }));
+
+          setGData({ nodes, links });
+        })}, []);
+
+      useEffect(() => {
+        fgRef.current.d3Force('charge').theta(2); // improve performance with Barnes-Hut optimization
       }, []);
 
       return <R3fForceGraph
         ref={fgRef}
         graphData={gData}
-        nodeAutoColorBy="user"
-        linkDirectionalParticles={1}
-        linkDirectionalParticleWidth={0.9}
-        onNodeHover={useCallback(node => node && console.log(node), [])}
+        d3AlphaDecay={0.001}
+        d3VelocityDecay={0.1}
+        nodeRelSize={5}
+        linkOpacity={0.05}
+        optimizeNodeRendering={true}
+        optimizeLinkRendering={true}
       />;
     }
 
     const Scene = () => {
       return <div style={{ height: window.innerHeight }}>
-        <Canvas flat camera={{ position: [0, 0, 1500], far: 8000 }}>
+        <Canvas flat camera={{ position: [5000, 0, 0], far: 50000 }}>
           <TrackballControls />
           <color attach="background" args={[0, 0, 0.01]}/>
           <ambientLight color={0xcccccc} intensity={Math.PI}/>

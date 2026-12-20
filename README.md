@@ -6,14 +6,15 @@ React-Three-Fiber Force-Directed Graph
 [![NPM Downloads][npm-downloads-img]][npm-downloads-url]
 
 <p align="center">
-  <a href="//vasturiano.github.io/r3f-forcegraph/example/large-graph/"><img width="80%" src="https://vasturiano.github.io/r3f-forcegraph/example/preview.png"></a>
+  <a href="//vasturiano.github.io/r3f-forcegraph/example/medium-graph/"><img width="80%" src="https://vasturiano.github.io/r3f-forcegraph/example/preview.png"></a>
 </p>
 
 [React-Three-Fiber](https://github.com/pmndrs/react-three-fiber) bindings for the [three-forcegraph](https://github.com/vasturiano/three-forcegraph) ThreeJS component.
 
 #### Check out the examples:
 * [Basic](https://vasturiano.github.io/r3f-forcegraph/example/basic/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/basic/index.html))
-* [Larger Graph](https://vasturiano.github.io/r3f-forcegraph/example/large-graph/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/large-graph/index.html))
+* [Medium size graph (~4k elements)](https://vasturiano.github.io/r3f-forcegraph/example/medium-graph/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/medium-graph/index.html))
+* [Large size graph (~75k elements)](https://vasturiano.github.io/r3f-forcegraph/example/large-graph/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/large-graph/index.html))
 * [Directional arrows](https://vasturiano.github.io/r3f-forcegraph/example/directional-links-arrows/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/directional-links-arrows/index.html))
 * [Directional moving particles](https://vasturiano.github.io/r3f-forcegraph/example/directional-links-particles/) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/directional-links-particles/index.html))
 * [Text as nodes](https://vasturiano.github.io/r3f-forcegraph/example/text-nodes/index.html) ([source](https://github.com/vasturiano/r3f-forcegraph/blob/master/example/text-nodes/index.html))
